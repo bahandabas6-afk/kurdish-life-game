@@ -15,6 +15,8 @@ public:
 protected:
     void Throttle(float V);
     void Steer(float V);
+    void TurnCamera(float V);
+    void LookUpCamera(float V);
     void BrakePressed();
     void BrakeReleased();
 private:
