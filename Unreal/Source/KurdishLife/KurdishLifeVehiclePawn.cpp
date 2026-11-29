@@ -27,6 +27,8 @@ void AKurdishLifeVehiclePawn::SetupPlayerInputComponent(UInputComponent* Input)
     Super::SetupPlayerInputComponent(Input);
     Input->BindAxis("VehicleThrottle",this,&AKurdishLifeVehiclePawn::Throttle);
     Input->BindAxis("VehicleSteer",this,&AKurdishLifeVehiclePawn::Steer);
+    Input->BindAxis("Turn",this,&AKurdishLifeVehiclePawn::TurnCamera);
+    Input->BindAxis("LookUp",this,&AKurdishLifeVehiclePawn::LookUpCamera);
     Input->BindAction("VehicleBrake",IE_Pressed,this,&AKurdishLifeVehiclePawn::BrakePressed);
     Input->BindAction("VehicleBrake",IE_Released,this,&AKurdishLifeVehiclePawn::BrakeReleased);
 }
@@ -64,6 +66,14 @@ void AKurdishLifeVehiclePawn::Throttle(float V)
 void AKurdishLifeVehiclePawn::Steer(float V)
 {
     Steering = FMath::Clamp(V, -1.0f, 1.0f);
+}
+void AKurdishLifeVehiclePawn::TurnCamera(float V)
+{
+    AddControllerYawInput(V);
+}
+void AKurdishLifeVehiclePawn::LookUpCamera(float V)
+{
+    AddControllerPitchInput(V);
 }
 void AKurdishLifeVehiclePawn::BrakePressed(){bBraking=true;}
 void AKurdishLifeVehiclePawn::BrakeReleased(){bBraking=false;}
