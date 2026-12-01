@@ -90,6 +90,23 @@ foreach ($RelativePath in $BindingSourceFiles) {
             exit 2
         }
     }
+
+    # Confirm every member function used by an input binding is declared in its matching header.
+    $HeaderPath = [System.IO.Path]::ChangeExtension($SourcePath, ".h")
+    if (-not (Test-Path -LiteralPath $HeaderPath -PathType Leaf)) {
+        Write-Error "Header for input binding source is missing: $HeaderPath"
+        exit 2
+    }
+    $HeaderText = Get-Content -LiteralPath $HeaderPath -Raw
+    $HandlerPattern = 'Bind(?:Axis|Action)\(\s*"[^"]+"\s*,\s*this\s*,\s*&[A-Za-z_][A-Za-z0-9_:]*::([A-Za-z_][A-Za-z0-9_]*)\s*\)'
+    foreach ($Match in [regex]::Matches($SourceText, $HandlerPattern)) {
+        $HandlerName = $Match.Groups[1].Value
+        $DeclarationPattern = '\\b' + [regex]::Escape($HandlerName) + '\\s*\\('
+        if (-not [regex]::IsMatch($HeaderText, $DeclarationPattern)) {
+            Write-Error "Bound input handler '$HandlerName' in '$RelativePath' is not declared in '$HeaderPath'."
+            exit 2
+        }
+    }
 }
 
 # Confirm the project default GameMode is wired to the C++ third-person character.
@@ -110,7 +127,7 @@ if (-not [regex]::IsMatch($GameModeSource, $DefaultPawnPattern)) {
     exit 2
 }
 
-Write-Host "Project descriptor, required files, input declarations and third-person GameMode wiring passed preflight checks."
+Write-Host "Project descriptor, required files, input declarations, bound handler declarations and third-person GameMode wiring passed preflight checks."
 
 if ($PreflightOnly) {
     Write-Host "Preflight-only mode: Unreal installation and C++ compilation were not checked."
