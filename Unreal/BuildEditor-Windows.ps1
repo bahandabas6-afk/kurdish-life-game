@@ -101,7 +101,7 @@ foreach ($RelativePath in $BindingSourceFiles) {
     $HandlerPattern = 'Bind(?:Axis|Action)\(\s*"[^"]+"\s*,\s*this\s*,\s*&[A-Za-z_][A-Za-z0-9_:]*::([A-Za-z_][A-Za-z0-9_]*)\s*\)'
     foreach ($Match in [regex]::Matches($SourceText, $HandlerPattern)) {
         $HandlerName = $Match.Groups[1].Value
-        $DeclarationPattern = '\\b' + [regex]::Escape($HandlerName) + '\\s*\\('
+        $DeclarationPattern = '\b' + [regex]::Escape($HandlerName) + '\s*\('
         if (-not [regex]::IsMatch($HeaderText, $DeclarationPattern)) {
             Write-Error "Bound input handler '$HandlerName' in '$RelativePath' is not declared in '$HeaderPath'."
             exit 2
