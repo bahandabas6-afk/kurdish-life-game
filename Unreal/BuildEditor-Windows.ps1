@@ -75,18 +75,18 @@ foreach ($RelativePath in $BindingSourceFiles) {
 
     foreach ($Match in [regex]::Matches($SourceText, 'BindAxis\(\s*"([^"]+)"')) {
         $AxisName = $Match.Groups[1].Value
-        $Pattern = 'AxisName\s*=\s*"' + [regex]::Escape($AxisName) + '"'
+        $Pattern = '(?m)^[ \t]*\+?AxisMappings[ \t]*=[ \t]*\([^)\r\n]*AxisName[ \t]*=[ \t]*"' + [regex]::Escape($AxisName) + '"[^)\r\n]*\bKey[ \t]*='
         if (-not [regex]::IsMatch($InputConfig, $Pattern)) {
-            Write-Error "C++ axis binding '$AxisName' in '$RelativePath' has no AxisName entry in Config\DefaultInput.ini."
+            Write-Error "C++ axis binding '$AxisName' in '$RelativePath' has no AxisMappings entry with a Key= binding in Config\DefaultInput.ini."
             exit 2
         }
     }
 
     foreach ($Match in [regex]::Matches($SourceText, 'BindAction\(\s*"([^"]+)"')) {
         $ActionName = $Match.Groups[1].Value
-        $Pattern = 'ActionName\s*=\s*"' + [regex]::Escape($ActionName) + '"'
+        $Pattern = '(?m)^[ \t]*\+?ActionMappings[ \t]*=[ \t]*\([^)\r\n]*ActionName[ \t]*=[ \t]*"' + [regex]::Escape($ActionName) + '"[^)\r\n]*\bKey[ \t]*='
         if (-not [regex]::IsMatch($InputConfig, $Pattern)) {
-            Write-Error "C++ action binding '$ActionName' in '$RelativePath' has no ActionName entry in Config\DefaultInput.ini."
+            Write-Error "C++ action binding '$ActionName' in '$RelativePath' has no ActionMappings entry with a Key= binding in Config\DefaultInput.ini."
             exit 2
         }
     }
