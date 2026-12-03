@@ -90,3 +90,8 @@ Still required for a convincing demo: compile and editor verification on Windows
 ## Repository
 
 [Open the Unreal starter folder on GitHub](https://github.com/bahandabas6-afk/kurdish-life-game/tree/main/Unreal)
+
+
+### 2026-12-03 source update
+
+Job and mission names are trimmed at both ends before they become active tasks. Empty or whitespace-only names are rejected, and the cleaned name is stored and broadcast. This is a source-level input validation improvement; it has not yet been compiled or exercised in Unreal Editor. The repository still has no committed `.umap` preview level or packaged build.
