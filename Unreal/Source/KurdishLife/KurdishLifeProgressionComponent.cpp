@@ -30,8 +30,9 @@ void UKurdishLifeProgressionComponent::AddMoney(int32 Amount)
 
 bool UKurdishLifeProgressionComponent::StartJob(const FString& JobName)
 {
-    if (JobName.IsEmpty() || !ActiveJob.IsEmpty()) return false;
-    ActiveJob = JobName;
+    const FString CleanJobName = JobName.TrimStartAndEnd();
+    if (CleanJobName.IsEmpty() || !ActiveJob.IsEmpty()) return false;
+    ActiveJob = CleanJobName;
     OnTaskUpdated.Broadcast(ActiveJob);
     return true;
 }
@@ -48,8 +49,9 @@ bool UKurdishLifeProgressionComponent::FinishJob(int32 Payment)
 
 bool UKurdishLifeProgressionComponent::AcceptMission(const FString& MissionName)
 {
-    if (MissionName.IsEmpty() || !ActiveMission.IsEmpty()) return false;
-    ActiveMission = MissionName;
+    const FString CleanMissionName = MissionName.TrimStartAndEnd();
+    if (CleanMissionName.IsEmpty() || !ActiveMission.IsEmpty()) return false;
+    ActiveMission = CleanMissionName;
     OnTaskUpdated.Broadcast(ActiveMission);
     return true;
 }
