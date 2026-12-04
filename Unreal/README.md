@@ -95,3 +95,7 @@ Still required for a convincing demo: compile and editor verification on Windows
 ### 2026-12-03 source update
 
 Job and mission names are trimmed at both ends before they become active tasks. Empty or whitespace-only names are rejected, and the cleaned name is stored and broadcast. This is a source-level input validation improvement; it has not yet been compiled or exercised in Unreal Editor. The repository still has no committed `.umap` preview level or packaged build.
+
+### 2026-12-04 source review
+
+The latest repository commits on 2026-12-03 trim job and mission names and reject empty or whitespace-only task names before activation. The implementation stores and broadcasts the trimmed value. This review also confirmed that the Windows source-preflight workflow is configured at `.github/workflows/unreal-source-preflight.yml`; it runs the PowerShell `-PreflightOnly` mode on Unreal-related changes and does not install Unreal Engine or compile C++. The progression change has been confirmed in repository source, but no new C++ build, Unreal Editor session, packaged preview, or device test was performed for this update. The next meaningful milestone remains a Windows Unreal Engine 5.4 Development Editor build followed by creating and saving `Content/Maps/KurdishLifePreview.umap` in the editor.
