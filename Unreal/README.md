@@ -16,7 +16,7 @@ This folder is a **source-code starter**, not a finished game or a ready-to-run 
 
 - Windows 10/11 64-bit.
 - **Unreal Engine 5.4** (the project explicitly sets `EngineAssociation` to `5.4`).
-- Visual Studio 2022 with the **Game development with C++** workload and a Windows SDK.
+- Visual Studio 2022 with both **Desktop development with C++** and **Game development with C++** workloads, including a Windows SDK (matching the hands-on checklist).
 - Enough disk space for Unreal Engine, Visual Studio and generated intermediate/build files.
 
 This repository does not contain a prebuilt executable, an iOS/Android package, a saved Unreal level, or a complete Content asset library.
@@ -110,3 +110,10 @@ The latest repository review found the progression component still rejects blank
 The latest review inspected the default-branch Unreal directory, the 12 most recent commits, the current build helper, project descriptor, GameMode, input config, character/vehicle headers, city-builder header and progression implementation. The source tree still describes a UE 5.4 C++ starter; there is no committed `Content/Maps/KurdishLifePreview.umap` and no verified editor build or packaged preview. The latest commit is a documentation review; no new C++ change was made because the inspected progression paths already validate blank task names and bound wallet rewards, while meaningful next-step validation requires an actual UE 5.4 Windows build/editor session.
 
 A hands-on Windows setup, build, first-level creation and in-editor test checklist is now available in [PREVIEW_CHECKLIST.md](PREVIEW_CHECKLIST.md). GitHub Actions source-preflight checks must not be described as a C++ build or playable test. The next milestone is to run the documented UE 5.4 Development Editor build, create/save/reopen the first preview map, and test character, city builder, vehicle inputs and progression in PIE.
+
+
+### 2026-12-07 CI and setup clarification
+
+The latest default-branch commit reviewed for this update is `d72ed4b35c7c61093004b2f5ff2eefdad31f6ca4`. Its Windows **Unreal source preflight** workflow completed successfully in [run 47678621565](https://github.com/bahandabas6-afk/kurdish-life-game/actions/runs/47678621565); the repository's Jekyll site workflow also completed successfully in [run 47678621537](https://github.com/bahandabas6-afk/kurdish-life-game/actions/runs/47678621537). The Unreal job runs the PowerShell `-PreflightOnly` checks. It does **not** install or launch Unreal Engine, invoke UnrealBuildTool, compile C++, create a map, or test gameplay. The Visual Studio requirements above now match the two workloads listed in the hands-on checklist.
+
+The next proof milestone remains a real Unreal Engine 5.4 **Win64 Development Editor** build on Windows, followed by creating, saving and reopening `Content/Maps/KurdishLifePreview.umap` and testing the character, city greybox, vehicle possession/camera and progression in Play In Editor. No new playable build or map is claimed by this documentation update.
