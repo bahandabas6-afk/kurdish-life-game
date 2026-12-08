@@ -5,6 +5,11 @@ UKurdishLifeProgressionComponent::UKurdishLifeProgressionComponent()
     PrimaryComponentTick.bCanEverTick = false;
 }
 
+bool UKurdishLifeProgressionComponent::CanAfford(int32 Amount) const
+{
+    return Amount > 0 && Money >= Amount;
+}
+
 bool UKurdishLifeProgressionComponent::SpendMoney(int32 Amount)
 {
     if (Amount <= 0 || Money < Amount) return false;
