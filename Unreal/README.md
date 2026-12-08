@@ -77,6 +77,12 @@ Place a `KurdishLifeVehiclePawn` in the level and set up possession from a Playe
 | Vehicle (when possessed) | Mouse / gamepad right stick | Rotate follow camera |
 
 
+
+
+### Economy affordability check
+
+The progression component exposes `CanAfford(int32 Amount)` as a Blueprint-pure query. It returns true only for a positive cost that the current wallet can cover; it does not change the balance or broadcast a money event. Use it to enable/disable purchase or service prompts, but still call `SpendMoney` when the player confirms because the spend function remains the authoritative check. This helper is source-reviewed only and still needs an Unreal 5.4 compile and Blueprint/PIE test.
+
 ## Honest status and next work
 
 The current milestone is a **source-only Unreal starter** with a visible primitive character proxy and a procedural city greybox generator. It is not GTA-scale, and this repository has not been compiled or opened in Unreal in this environment. No screenshot, rendered level, executable, Windows package, or iOS/Android build has been produced or verified.
