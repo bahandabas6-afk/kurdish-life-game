@@ -28,6 +28,9 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Kurdish Life|Missions")
     FString ActiveMission;
 
+    UFUNCTION(BlueprintPure, Category="Kurdish Life|Economy")
+    bool CanAfford(int32 Amount) const;
+
     UFUNCTION(BlueprintCallable, Category="Kurdish Life|Economy")
     bool SpendMoney(int32 Amount);
 
