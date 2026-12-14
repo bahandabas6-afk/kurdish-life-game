@@ -47,4 +47,6 @@ private:
     float Steering = 0.0f;
     float ThrottleInput = 0.0f;
     bool bBraking = false;
+    // Require throttle release before retrying after a blocking hit.
+    bool bBlockedUntilThrottleRelease = false;
 };
