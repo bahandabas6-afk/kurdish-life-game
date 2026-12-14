@@ -65,11 +65,23 @@ void AKurdishLifeVehiclePawn::Tick(float DeltaSeconds)
     {
         Speed = 0.0f;
         ThrottleInput = 0.0f;
+        bBlockedUntilThrottleRelease = true;
     }
 }
 void AKurdishLifeVehiclePawn::Throttle(float V)
 {
-    ThrottleInput = FMath::Clamp(V, -1.0f, 1.0f);
+    const float ClampedInput = FMath::Clamp(V, -1.0f, 1.0f);
+    if (FMath::IsNearlyZero(ClampedInput))
+    {
+        bBlockedUntilThrottleRelease = false;
+        ThrottleInput = 0.0f;
+        return;
+    }
+
+    if (!bBlockedUntilThrottleRelease)
+    {
+        ThrottleInput = ClampedInput;
+    }
 }
 void AKurdishLifeVehiclePawn::Steer(float V)
 {
