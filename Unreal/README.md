@@ -154,3 +154,10 @@ The Windows preflight's required-file list now explicitly includes `Source/Kurdi
 Added [VEHICLE_TEST_MATRIX.md](VEHICLE_TEST_MATRIX.md), a manual Play In Editor regression matrix for acceleration, reverse, steering, braking, coasting, blocking collision, throttle-release re-arming, possession removal/re-entry, camera input and frame-rate variation. All cases are explicitly marked **Not run** until tested in Unreal Engine 5.4. The matrix also clarifies that this is a kinematic swept-movement placeholder, not a Chaos/Wheeled Vehicle, and that collision depends on the placed mesh's collision preset and the obstacle's blocking channels.
 
 This is documentation/test-planning only. It does not establish that the vehicle compiles or behaves correctly. The next required evidence remains a Win64 Development Editor build and execution of the matrix in PIE, plus creation/save/reopen of `Content/Maps/KurdishLifePreview.umap`. No playable or packaged build is claimed.
+
+
+### 2026-12-16 preview evidence workflow
+
+Added [PREVIEW_EVIDENCE_TEMPLATE.md](PREVIEW_EVIDENCE_TEMPLATE.md), a fill-in record for the exact repository commit, Windows/Unreal versions, source-preflight output, Win64 Development Editor build log, saved-and-reopened preview map, and individual PIE checks. It separates source-preflight success from a real UnrealBuildTool compile and from editor/gameplay verification, so future preview claims can be tied to inspectable evidence.
+
+This is a documentation-only addition. No C++ was changed, and no Unreal installation, Windows editor build, saved `.umap`, PIE session, screenshot, executable, or mobile package was produced or verified in this environment. The next meaningful milestone remains a real UE 5.4 Win64 Development Editor build, followed by creating/reopening `Content/Maps/KurdishLifePreview.umap` and recording the applicable checks in the evidence template.
