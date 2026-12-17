@@ -13,6 +13,10 @@ AKurdishLifeVehiclePawn::AKurdishLifeVehiclePawn()
     if(Mesh.Succeeded()) CarBody->SetStaticMesh(Mesh.Object);
     CarBody->SetRelativeScale3D(FVector(2.1f,1.0f,0.55f));
     CarBody->SetSimulatePhysics(false);
+    // Swept actor movement needs query collision; keep the placeholder body blocking.
+    CarBody->SetCollisionProfileName(TEXT("BlockAll"));
+    CarBody->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+    CarBody->SetGenerateOverlapEvents(false);
     CameraBoom=CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
     CameraBoom->TargetArmLength=650.0f;
