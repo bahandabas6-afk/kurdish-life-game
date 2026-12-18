@@ -29,6 +29,11 @@ Use this checklist only after the project opens and the Win64 Development Editor
 | Camera | Move mouse and gamepad right stick while possessed | Follow camera responds; pitch and yaw remain usable | Not run |
 | Frame-rate variation | Repeat acceleration/braking at different frame rates | Handling remains reasonably consistent | Not run |
 
+
+| City-builder collision | Place the vehicle beside a generated building and drive toward it at low speed | Generated building instance blocks the vehicle; inspect the generated ISM component collision if it does not | Not run |
+| Road clearance | Place the vehicle on a road section and start PIE | Vehicle does not begin embedded in the road; ground/road surfaces support the intended test placement | Not run |
+| Walkable sidewalks | Walk the character across road/sidewalk boundaries | Character capsule is not blocked by visual-only parts; any intended curb collision is documented | Not run |
+
 ## Important interpretation
 
 The current pawn is a kinematic placeholder: it moves its actor with a swept offset and uses a static mesh body. It is not a Chaos/Wheeled Vehicle implementation. A blocking-hit response depends on the actual mesh collision settings and obstacle collision channels. A source-preflight workflow cannot prove any row in this matrix.
