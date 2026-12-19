@@ -38,6 +38,9 @@ void AKurdishLifeCityBuilder::OnConstruction(const FTransform& Transform)
     auto* Roads = MakeInstances(TEXT("RoadInstances"), Cube, FTransform::Identity);
     auto* Sidewalks = bGenerateSidewalks ? MakeInstances(TEXT("SidewalkInstances"), Cube, FTransform::Identity) : nullptr;
     auto* Buildings = MakeInstances(TEXT("BuildingInstances"), Cube, FTransform::Identity);
+    // Generated building instances must explicitly block the vehicle's swept query.
+    Buildings->SetCollisionProfileName(TEXT("BlockAll"));
+    Buildings->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
     auto* Ground = bGenerateGround ? MakeInstances(TEXT("GroundInstances"), Cube, FTransform::Identity) : nullptr;
     auto* StreetLightPoles = (bGenerateStreetLights && Cylinder) ? MakeInstances(TEXT("StreetLightPoles"), Cylinder, FTransform::Identity) : nullptr;
     auto* StreetLightHeads = (bGenerateStreetLights && Cylinder) ? MakeInstances(TEXT("StreetLightHeads"), Cylinder, FTransform::Identity) : nullptr;
