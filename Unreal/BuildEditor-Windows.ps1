@@ -130,22 +130,22 @@ if (-not [regex]::IsMatch($GameModeSource, $DefaultPawnPattern)) {
 # Check the source-level collision contract used by the vehicle/city greybox sweep.
 $VehicleSourcePath = Join-Path $PSScriptRoot "Source\\KurdishLife\\KurdishLifeVehiclePawn.cpp"
 $VehicleSource = Get-Content -LiteralPath $VehicleSourcePath -Raw
-if (-not [regex]::IsMatch($VehicleSource, 'CarBody->SetCollisionProfileName\\(TEXT\\("BlockAll"\\)\\)\\s*;')) {
+if (-not [regex]::IsMatch($VehicleSource, 'CarBody->SetCollisionProfileName\(TEXT\("BlockAll"\)\)\s*;')) {
     Write-Error "KurdishLifeVehiclePawn must assign the BlockAll collision profile to CarBody."
     exit 2
 }
-if (-not [regex]::IsMatch($VehicleSource, 'CarBody->SetCollisionEnabled\\(ECollisionEnabled::QueryOnly\\)\\s*;')) {
+if (-not [regex]::IsMatch($VehicleSource, 'CarBody->SetCollisionEnabled\(ECollisionEnabled::QueryOnly\)\s*;')) {
     Write-Error "KurdishLifeVehiclePawn must keep CarBody query collision enabled for swept movement."
     exit 2
 }
 
 $CitySourcePath = Join-Path $PSScriptRoot "Source\\KurdishLife\\KurdishLifeCityBuilder.cpp"
 $CitySource = Get-Content -LiteralPath $CitySourcePath -Raw
-if (-not [regex]::IsMatch($CitySource, 'Buildings->SetCollisionProfileName\\(TEXT\\("BlockAll"\\)\\)\\s*;')) {
+if (-not [regex]::IsMatch($CitySource, 'Buildings->SetCollisionProfileName\(TEXT\("BlockAll"\)\)\s*;')) {
     Write-Error "KurdishLifeCityBuilder must assign the BlockAll collision profile to generated buildings."
     exit 2
 }
-if (-not [regex]::IsMatch($CitySource, 'Buildings->SetCollisionEnabled\\(ECollisionEnabled::QueryAndPhysics\\)\\s*;')) {
+if (-not [regex]::IsMatch($CitySource, 'Buildings->SetCollisionEnabled\(ECollisionEnabled::QueryAndPhysics\)\s*;')) {
     Write-Error "KurdishLifeCityBuilder must enable query/physics collision on generated buildings."
     exit 2
 }
