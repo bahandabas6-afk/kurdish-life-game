@@ -182,3 +182,10 @@ The Windows source preflight now checks that the vehicle body retains its explic
 ### 2026-12-21 collision preflight regex correction
 
 A source review found that the four vehicle/city collision checks in `BuildEditor-Windows.ps1` used doubled regex escapes for literal parentheses and whitespace. In PowerShell/.NET regex syntax this would search for literal backslashes rather than reliably matching the C++ statements, so the checks could fail even when the expected collision calls are present. The patterns now use single regex escapes for parentheses and whitespace. This is a source-level script correction only; it has not been executed here. Run `BuildEditor-Windows.ps1 -PreflightOnly` on Windows and confirm the collision checks pass before treating the preflight as validated. It still does not compile C++ or verify collision behavior in Unreal Editor.
+
+
+### 2026-12-22 CI result and next validation gate
+
+The latest push commit, `422a9b89ee4cb3ec06ce3d9b8fc35d116460f918`, completed both repository workflows successfully: [Unreal source preflight run 50833029136](https://github.com/bahandabas6-afk/kurdish-life-game/actions/runs/50833029136) and [Jekyll site CI run 50833028965](https://github.com/bahandabas6-afk/kurdish-life-game/actions/runs/50833028965). The Unreal workflow runs the PowerShell `-PreflightOnly` source checks; this confirms that the workflow's source-level checks passed on that commit, not that UnrealBuildTool compiled the C++ module or that a Windows editor build exists.
+
+The current starter still has no committed `Content/Maps/KurdishLifePreview.umap` and no packaged game. The next proof gate is to run the full `BuildEditor-Windows.ps1` command on a Windows machine with UE 5.4 and Visual Studio 2022, then create/save/reopen the preview map and execute the character, city and vehicle checks in Unreal Editor. Record the actual build log and PIE results in [PREVIEW_EVIDENCE_TEMPLATE.md](PREVIEW_EVIDENCE_TEMPLATE.md); leave any unperformed checks marked **Not run**. No C++ compilation, editor play session or packaged build is claimed by this CI result.
