@@ -16,7 +16,7 @@ This folder is a **source-code starter**, not a finished game or a ready-to-run 
 
 - Windows 10/11 64-bit.
 - **Unreal Engine 5.4** (the project explicitly sets `EngineAssociation` to `5.4`).
-- Visual Studio 2022 with both **Desktop development with C++** and **Game development with C++** workloads, including a Windows SDK (matching the hands-on checklist).
+- Visual Studio 2022 **17.4 or newer** with both **Desktop development with C++** and **Game development with C++** workloads, including a Windows SDK **10.0.18362 or newer**. These are the minimum Windows toolchain versions listed in Epic’s UE 5.4 release notes; use the compatible MSVC toolset selected by the UE 5.4 installation.
 - Enough disk space for Unreal Engine, Visual Studio and generated intermediate/build files.
 
 This repository does not contain a prebuilt executable, an iOS/Android package, a saved Unreal level, or a complete Content asset library.
@@ -189,3 +189,10 @@ A source review found that the four vehicle/city collision checks in `BuildEdito
 The latest push commit, `422a9b89ee4cb3ec06ce3d9b8fc35d116460f918`, completed both repository workflows successfully: [Unreal source preflight run 50833029136](https://github.com/bahandabas6-afk/kurdish-life-game/actions/runs/50833029136) and [Jekyll site CI run 50833028965](https://github.com/bahandabas6-afk/kurdish-life-game/actions/runs/50833028965). The Unreal workflow runs the PowerShell `-PreflightOnly` source checks; this confirms that the workflow's source-level checks passed on that commit, not that UnrealBuildTool compiled the C++ module or that a Windows editor build exists.
 
 The current starter still has no committed `Content/Maps/KurdishLifePreview.umap` and no packaged game. The next proof gate is to run the full `BuildEditor-Windows.ps1` command on a Windows machine with UE 5.4 and Visual Studio 2022, then create/save/reopen the preview map and execute the character, city and vehicle checks in Unreal Editor. Record the actual build log and PIE results in [PREVIEW_EVIDENCE_TEMPLATE.md](PREVIEW_EVIDENCE_TEMPLATE.md); leave any unperformed checks marked **Not run**. No C++ compilation, editor play session or packaged build is claimed by this CI result.
+
+
+## Latest repository validation record
+
+- **2026-12-23:** GitHub Actions `Unreal source preflight` completed successfully for commit `3592024cb8431e3323d8cfab3b666cf9918d00ad` (run [51101638665](https://github.com/bahandabas6-afk/kurdish-life-game/actions/runs/51101638665)). The separate `Jekyll site CI` also completed successfully (run [51101638758](https://github.com/bahandabas6-afk/kurdish-life-game/actions/runs/51101638758)). These are repository/source checks, not an UnrealBuildTool C++ build, Editor launch, map test, or packaged game test.
+- **2026-12-23 source maintenance:** the two collision-preflight source paths in `BuildEditor-Windows.ps1` now use the same single-backslash relative-path style as the required-file list. This is a path-string consistency cleanup; the script has not been executed in this environment.
+- **Toolchain note:** Epic’s UE 5.4 release notes list Visual Studio 2022 17.4+ and Windows SDK 10.0.18362+ for Windows. See [UE 5.4 release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-4-release-notes?application_version=5.4).
