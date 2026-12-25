@@ -60,12 +60,19 @@ void AKurdishLifeVehiclePawn::Tick(float DeltaSeconds)
     const float SpeedRatio = FMath::Clamp(FMath::Abs(Speed) / 500.0f, 0.0f, 1.0f);
     const float TravelDirection = FMath::Sign(Speed);
     const float SteeringRate = FMath::Max(0.0f, MaxSteeringRate);
-    AddActorLocalRotation(FRotator(0.0f, Steering * TravelDirection * SpeedRatio * SteeringRate * DeltaSeconds, 0.0f));
+    const FRotator SteeringDelta(0.0f, Steering * TravelDirection * SpeedRatio * SteeringRate * DeltaSeconds, 0.0f);
 
-    // Sweep the placeholder body and stop applying drive input when it hits a blocking object.
+    // Sweep both the turn and translation so the placeholder cannot rotate its body through a wall.
+    FHitResult RotationHit;
+    AddActorLocalRotation(SteeringDelta, true, &RotationHit);
+
     FHitResult MovementHit;
-    AddActorLocalOffset(FVector(Speed * DeltaSeconds, 0.0f, 0.0f), true, &MovementHit);
-    if (MovementHit.IsValidBlockingHit())
+    if (!RotationHit.IsValidBlockingHit())
+    {
+        AddActorLocalOffset(FVector(Speed * DeltaSeconds, 0.0f, 0.0f), true, &MovementHit);
+    }
+
+    if (RotationHit.IsValidBlockingHit() || MovementHit.IsValidBlockingHit())
     {
         Speed = 0.0f;
         ThrottleInput = 0.0f;
