@@ -208,3 +208,10 @@ The current starter still has no committed `Content/Maps/KurdishLifePreview.umap
 
 The placeholder vehicle now sweeps its steering rotation as well as its translational movement. If either sweep reports a blocking hit, the pawn clears speed/throttle and requires the throttle axis to return to zero before drive input is re-armed. This closes a source-level gap where a turning body could otherwise rotate into blocking geometry even though forward movement was swept. This remains uncompiled and unverified in Unreal Engine 5.4: test rotation-in-place at low speed, steering while moving forward/reverse, wall corners, and contact with generated city building instances in PIE. The sweep is still a simple kinematic placeholder response, not vehicle physics.
 
+
+
+### 2026-12-26 vehicle re-possession state reset
+
+When the placeholder vehicle is unpossessed, it now also clears the post-collision throttle-release latch along with speed, throttle, steering and braking. This prevents a stale latch from surviving a hand-off of control and unexpectedly ignoring the first throttle input after the pawn is possessed again. This is a source-level state cleanup only; verify possess → collide → unpossess → possess → accelerate in Unreal Engine 5.4 PIE, including keyboard and gamepad input. No compile or gameplay test is claimed.
+
+The current repository head has no reported commit status checks at the time of this update. The public Epic UE 5.4 requirements still list Visual Studio 2022 17.4+ and Windows SDK 10.0.18362+; the UE 5.4 compatibility table recommends VS 2022 17.8 and marks VS 2026 unsupported. See [UE 5.4 release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-4-release-notes?application_version=5.4) and [Epic's Visual Studio compatibility table](https://dev.epicgames.com/documentation/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine?lang=en-US#version-compatibility).
