@@ -118,4 +118,5 @@ void AKurdishLifeVehiclePawn::UnPossessed()
     Steering = 0.0f;
     bBraking = false;
     Speed = 0.0f;
+    bBlockedUntilThrottleRelease = false;
 }
