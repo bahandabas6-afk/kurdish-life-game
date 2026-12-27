@@ -109,24 +109,6 @@ foreach ($RelativePath in $BindingSourceFiles) {
     }
 }
 
-# Guard the vehicle hand-off cleanup so stale input cannot survive un-possession.
-if (-not [regex]::IsMatch($VehicleSource, 'void\s+AKurdishLifeVehiclePawn::UnPossessed\s*\(\s*\)\s*\{[\s\S]*?Super::UnPossessed\s*\(\s*\)\s*;')) {
-    Write-Error "KurdishLifeVehiclePawn must call Super::UnPossessed() in its UnPossessed override."
-    exit 2
-}
-foreach ($ResetPattern in @(
-    'ThrottleInput\s*=\s*0\.0f\s*;',
-    'Steering\s*=\s*0\.0f\s*;',
-    'bBraking\s*=\s*false\s*;',
-    'Speed\s*=\s*0\.0f\s*;',
-    'bBlockedUntilThrottleRelease\s*=\s*false\s*;'
-)) {
-    if (-not [regex]::IsMatch($VehicleSource, 'void\s+AKurdishLifeVehiclePawn::UnPossessed\s*\(\s*\)\s*\{[\s\S]*?' + $ResetPattern + '[\s\S]*?\}')) {
-        Write-Error "KurdishLifeVehiclePawn::UnPossessed must reset all movement and collision-latch state."
-        exit 2
-    }
-}
-
 # Confirm the project default GameMode is wired to the C++ third-person character.
 $EngineConfigPath = Join-Path $PSScriptRoot "Config\DefaultEngine.ini"
 $EngineConfig = Get-Content -LiteralPath $EngineConfigPath -Raw
@@ -148,6 +130,25 @@ if (-not [regex]::IsMatch($GameModeSource, $DefaultPawnPattern)) {
 # Check the source-level collision contract used by the vehicle/city greybox sweep.
 $VehicleSourcePath = Join-Path $PSScriptRoot "Source\KurdishLife\KurdishLifeVehiclePawn.cpp"
 $VehicleSource = Get-Content -LiteralPath $VehicleSourcePath -Raw
+
+# Guard the vehicle hand-off cleanup so stale input cannot survive un-possession.
+if (-not [regex]::IsMatch($VehicleSource, 'void\s+AKurdishLifeVehiclePawn::UnPossessed\s*\(\s*\)\s*\{[\s\S]*?Super::UnPossessed\s*\(\s*\)\s*;')) {
+    Write-Error "KurdishLifeVehiclePawn must call Super::UnPossessed() in its UnPossessed override."
+    exit 2
+}
+foreach ($ResetPattern in @(
+    'ThrottleInput\s*=\s*0\.0f\s*;',
+    'Steering\s*=\s*0\.0f\s*;',
+    'bBraking\s*=\s*false\s*;',
+    'Speed\s*=\s*0\.0f\s*;',
+    'bBlockedUntilThrottleRelease\s*=\s*false\s*;'
+)) {
+    if (-not [regex]::IsMatch($VehicleSource, 'void\s+AKurdishLifeVehiclePawn::UnPossessed\s*\(\s*\)\s*\{[\s\S]*?' + $ResetPattern + '[\s\S]*?\}')) {
+        Write-Error "KurdishLifeVehiclePawn::UnPossessed must reset all movement and collision-latch state."
+        exit 2
+    }
+}
+
 if (-not [regex]::IsMatch($VehicleSource, 'CarBody->SetCollisionProfileName\(TEXT\("BlockAll"\)\)\s*;')) {
     Write-Error "KurdishLifeVehiclePawn must assign the BlockAll collision profile to CarBody."
     exit 2
