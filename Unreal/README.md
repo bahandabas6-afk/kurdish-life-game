@@ -215,3 +215,8 @@ The placeholder vehicle now sweeps its steering rotation as well as its translat
 When the placeholder vehicle is unpossessed, it now also clears the post-collision throttle-release latch along with speed, throttle, steering and braking. This prevents a stale latch from surviving a hand-off of control and unexpectedly ignoring the first throttle input after the pawn is possessed again. This is a source-level state cleanup only; verify possess → collide → unpossess → possess → accelerate in Unreal Engine 5.4 PIE, including keyboard and gamepad input. No compile or gameplay test is claimed.
 
 The current repository head has no reported commit status checks at the time of this update. The public Epic UE 5.4 requirements still list Visual Studio 2022 17.4+ and Windows SDK 10.0.18362+; the UE 5.4 compatibility table recommends VS 2022 17.8 and marks VS 2026 unsupported. See [UE 5.4 release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-4-release-notes?application_version=5.4) and [Epic's Visual Studio compatibility table](https://dev.epicgames.com/documentation/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine?lang=en-US#version-compatibility).
+
+
+### 2026-12-27 vehicle hand-off preflight guard
+
+The Windows preflight now checks the vehicle's UnPossessed() implementation for the superclass call and resets of throttle, steering, braking, speed and the post-collision throttle-release latch. This is a source-pattern regression guard only: it does not compile C++, prove runtime possession behavior, or replace the PIE sequence documented above. Re-run the PowerShell preflight and then verify possess → collide → unpossess → possess → accelerate in Unreal Engine 5.4.
