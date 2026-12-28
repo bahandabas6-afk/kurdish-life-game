@@ -169,6 +169,20 @@ if (-not [regex]::IsMatch($CitySource, 'Buildings->SetCollisionEnabled\(ECollisi
     exit 2
 }
 
+# Confirm both vehicle transforms use swept movement and either blocking hit is handled.
+if (-not [regex]::IsMatch($VehicleSource, 'AddActorLocalRotation\(SteeringDelta,\s*true,\s*&RotationHit\)')) {
+    Write-Error "KurdishLifeVehiclePawn must sweep steering rotation and capture RotationHit."
+    exit 2
+}
+if (-not [regex]::IsMatch($VehicleSource, 'AddActorLocalOffset\(FVector\(Speed\s*\*\s*DeltaSeconds,\s*0\.0f,\s*0\.0f\),\s*true,\s*&MovementHit\)')) {
+    Write-Error "KurdishLifeVehiclePawn must sweep translation and capture MovementHit."
+    exit 2
+}
+if (-not [regex]::IsMatch($VehicleSource, 'RotationHit\.IsValidBlockingHit\(\)\s*\|\|\s*MovementHit\.IsValidBlockingHit\(\)')) {
+    Write-Error "KurdishLifeVehiclePawn must handle blocking hits from both rotation and translation sweeps."
+    exit 2
+}
+
 Write-Host "Project descriptor, required files, input declarations, bound handler declarations and third-person GameMode and vehicle/city collision wiring passed preflight checks."
 
 if ($PreflightOnly) {
