@@ -220,3 +220,8 @@ The current repository head has no reported commit status checks at the time of 
 ### 2026-12-27 vehicle hand-off preflight guard
 
 The Windows preflight now checks the vehicle's UnPossessed() implementation for the superclass call and resets of throttle, steering, braking, speed and the post-collision throttle-release latch. This is a source-pattern regression guard only: it does not compile C++, prove runtime possession behavior, or replace the PIE sequence documented above. Re-run the PowerShell preflight and then verify possess → collide → unpossess → possess → accelerate in Unreal Engine 5.4.
+
+
+### 2026-12-28 vehicle sweep preflight guard
+
+The Windows source preflight now checks that the vehicle calls swept actor rotation and swept actor translation, captures separate hit results, and handles a blocking hit from either operation. This is a source-pattern regression check only: it does not execute the sweeps, compile C++, or establish that collision behaves correctly in Unreal. Re-run `BuildEditor-Windows.ps1 -PreflightOnly`, then test turning into a wall, driving into a corner, and contact with generated city building instances in Unreal Engine 5.4 PIE.
