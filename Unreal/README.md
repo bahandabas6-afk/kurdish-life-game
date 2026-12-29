@@ -225,3 +225,14 @@ The Windows preflight now checks the vehicle's UnPossessed() implementation for 
 ### 2026-12-28 vehicle sweep preflight guard
 
 The Windows source preflight now checks that the vehicle calls swept actor rotation and swept actor translation, captures separate hit results, and handles a blocking hit from either operation. This is a source-pattern regression check only: it does not execute the sweeps, compile C++, or establish that collision behaves correctly in Unreal. Re-run `BuildEditor-Windows.ps1 -PreflightOnly`, then test turning into a wall, driving into a corner, and contact with generated city building instances in Unreal Engine 5.4 PIE.
+
+
+### 2026-12-29 verified source-preflight result
+
+GitHub Actions run [52323651913](https://github.com/bahandabas6-afk/kurdish-life-game/actions/runs/52323651913) completed successfully for commit `511020566b4cff678579ae9fdefa748a4b306f98` on 2026-12-28. The `project-preflight` job completed checkout and the `Validate Unreal project descriptor and source layout` step successfully. The separate Jekyll workflow for the same push also completed successfully in [run 52323651886](https://github.com/bahandabas6-afk/kurdish-life-game/actions/runs/52323651886).
+
+This confirms that the Windows GitHub runner executed `BuildEditor-Windows.ps1 -PreflightOnly` successfully against repository source. It is **not** an UnrealBuildTool C++ compilation, editor launch, saved-map validation, PIE gameplay test, or packaged build. No `Content/Maps/KurdishLifePreview.umap`, Windows game package, or iOS package is established by this run.
+
+Epic's UE 5.4 Windows requirements list Visual Studio 2022 17.4 or later (17.8 recommended) and Windows SDK 10.0.18362 or later. See [UE 5.4 release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-4-release-notes?application_version=5.4) and [Epic's Visual Studio compatibility table](https://dev.epicgames.com/documentation/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine?lang=en-US#version-compatibility).
+
+Next proof gate: run the full `BuildEditor-Windows.ps1` command on Windows with UE 5.4 and the compatible VS 2022 toolchain; then create, save and reopen `Content/Maps/KurdishLifePreview.umap`, and record actual character, city and vehicle PIE results in the preview checklist. Keep unperformed checks marked **Not run**.
