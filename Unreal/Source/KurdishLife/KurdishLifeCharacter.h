@@ -12,6 +12,7 @@ class KURDISHLIFE_API AKurdishLifeCharacter : public ACharacter
 public:
     AKurdishLifeCharacter();
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+    virtual void UnPossessed() override;
 protected:
     void MoveForward(float Value);
     void MoveRight(float Value);
