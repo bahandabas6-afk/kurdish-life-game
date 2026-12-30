@@ -127,6 +127,14 @@ if (-not [regex]::IsMatch($GameModeSource, $DefaultPawnPattern)) {
     exit 2
 }
 
+# Guard third-person sprint state so it cannot leak across possession hand-offs.
+$CharacterSourcePath = Join-Path $PSScriptRoot "Source\\KurdishLife\\KurdishLifeCharacter.cpp"
+$CharacterSource = Get-Content -LiteralPath $CharacterSourcePath -Raw
+if (-not [regex]::IsMatch($CharacterSource, 'void\\s+AKurdishLifeCharacter::UnPossessed\\s*\\(\\s*\\)\\s*\\{[\\s\\S]*?Super::UnPossessed\\s*\\(\\s*\\)\\s*;[\\s\\S]*?GetCharacterMovement\\(\\)::MaxWalkSpeed\\s*=\\s*WalkSpeed\\s*;')) {
+    Write-Error "KurdishLifeCharacter::UnPossessed must call Super::UnPossessed() and restore WalkSpeed."
+    exit 2
+}
+
 # Check the source-level collision contract used by the vehicle/city greybox sweep.
 $VehicleSourcePath = Join-Path $PSScriptRoot "Source\KurdishLife\KurdishLifeVehiclePawn.cpp"
 $VehicleSource = Get-Content -LiteralPath $VehicleSourcePath -Raw
