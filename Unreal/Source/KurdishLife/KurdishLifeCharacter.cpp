@@ -94,3 +94,14 @@ void AKurdishLifeCharacter::Turn(float V) { AddControllerYawInput(V); }
 void AKurdishLifeCharacter::LookUp(float V) { AddControllerPitchInput(V); }
 void AKurdishLifeCharacter::SprintPressed() { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
 void AKurdishLifeCharacter::SprintReleased() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
+
+void AKurdishLifeCharacter::UnPossessed()
+{
+    Super::UnPossessed();
+
+    // Restore walking speed so a held sprint cannot leak across possession changes.
+    if (GetCharacterMovement())
+    {
+        GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+    }
+}
