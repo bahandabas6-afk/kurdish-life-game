@@ -236,3 +236,10 @@ This confirms that the Windows GitHub runner executed `BuildEditor-Windows.ps1 -
 Epic's UE 5.4 Windows requirements list Visual Studio 2022 17.4 or later (17.8 recommended) and Windows SDK 10.0.18362 or later. See [UE 5.4 release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-4-release-notes?application_version=5.4) and [Epic's Visual Studio compatibility table](https://dev.epicgames.com/documentation/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine?lang=en-US#version-compatibility).
 
 Next proof gate: run the full `BuildEditor-Windows.ps1` command on Windows with UE 5.4 and the compatible VS 2022 toolchain; then create, save and reopen `Content/Maps/KurdishLifePreview.umap`, and record actual character, city and vehicle PIE results in the preview checklist. Keep unperformed checks marked **Not run**.
+
+
+### 2026-12-30 third-person sprint hand-off reset
+
+The C++ character now overrides `UnPossessed()`, calls the superclass implementation, and restores `MaxWalkSpeed` to `WalkSpeed`. This prevents a sprint speed selected by a held sprint input from carrying over when the character loses possession. The Windows source preflight checks this source-level contract. This is not a runtime proof: compile the UE 5.4 Editor target and test sprint → unpossess while sprint is held → possess again → walk, then verify ordinary sprint press/release still works in PIE.
+
+**Latest validation known before this change:** the Unreal source-preflight and Jekyll workflows both succeeded for the previous repository head on 2026-12-30 (runs 52556819789 and 52556819798). Those runs predate this commit. The current change has not yet been validated by CI, compiled by UnrealBuildTool, or tested in Editor.
