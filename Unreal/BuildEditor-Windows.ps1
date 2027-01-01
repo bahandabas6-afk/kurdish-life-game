@@ -130,7 +130,7 @@ if (-not [regex]::IsMatch($GameModeSource, $DefaultPawnPattern)) {
 # Guard third-person sprint state so it cannot leak across possession hand-offs.
 $CharacterSourcePath = Join-Path $PSScriptRoot "Source\KurdishLife\KurdishLifeCharacter.cpp"
 $CharacterSource = Get-Content -LiteralPath $CharacterSourcePath -Raw
-if (-not [regex]::IsMatch($CharacterSource, 'void\s+AKurdishLifeCharacter::UnPossessed\s*\(\s*\)\s*\{[\s\S]*?Super::UnPossessed\s*\(\s*\)\s*;[\s\S]*?GetCharacterMovement\(\)::MaxWalkSpeed\s*=\s*WalkSpeed\s*;')) {
+if (-not [regex]::IsMatch($CharacterSource, 'void\s+AKurdishLifeCharacter::UnPossessed\s*\(\s*\)\s*\{[\s\S]*?Super::UnPossessed\s*\(\s*\)\s*;[\s\S]*?GetCharacterMovement\(\)->MaxWalkSpeed\s*=\s*WalkSpeed\s*;')) {
     Write-Error "KurdishLifeCharacter::UnPossessed must call Super::UnPossessed() and restore WalkSpeed."
     exit 2
 }
