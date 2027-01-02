@@ -98,16 +98,23 @@ foreach ($RelativePath in $BindingSourceFiles) {
         exit 2
     }
     $HeaderText = Get-Content -LiteralPath $HeaderPath -Raw
-    $HandlerPattern = 'Bind(?:Axis|Action)\(\s*"[^"]+"\s*,\s*this\s*,\s*&[A-Za-z_][A-Za-z0-9_:]*::([A-Za-z_][A-Za-z0-9_]*)\s*\)'
+    $HandlerPattern = 'Bind(?:Axis|Action)\(\s*"[^"]+"\s*,\s*this\s*,\s*&([A-Za-z_][A-Za-z0-9_]*)::([A-Za-z_][A-Za-z0-9_]*)\s*\)'
     foreach ($Match in [regex]::Matches($SourceText, $HandlerPattern)) {
-        $HandlerName = $Match.Groups[1].Value
+        $ClassName = $Match.Groups[1].Value
+        $HandlerName = $Match.Groups[2].Value
         $DeclarationPattern = '\b' + [regex]::Escape($HandlerName) + '\s*[(]'
         if (-not [regex]::IsMatch($HeaderText, $DeclarationPattern)) {
             Write-Error "Bound input handler '$HandlerName' in '$RelativePath' is not declared in '$HeaderPath'."
             exit 2
         }
-    }
-}
+
+        # Catch a missing out-of-line implementation before the Unreal linker reports it.
+        $DefinitionPattern = '\b' + [regex]::Escape($ClassName) + '::' + [regex]::Escape($HandlerName) + '\s*[(]'
+        if (-not [regex]::IsMatch($SourceText, $DefinitionPattern)) {
+            Write-Error "Bound input handler '$ClassName::$HandlerName' in '$RelativePath' has no matching C++ definition."
+            exit 2
+        }
+    }}
 
 # Confirm the project default GameMode is wired to the C++ third-person character.
 $EngineConfigPath = Join-Path $PSScriptRoot "Config\DefaultEngine.ini"
